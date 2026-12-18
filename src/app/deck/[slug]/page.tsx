@@ -16,13 +16,14 @@ import NextLink from "next/link";
 import { HOME_OG_IMAGE_URL } from "@/lib/constants";
 
 type Params = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export default async function Deck({ params }: Params) {
-  const deck = await getDeckBySlug(params.slug);
+  const { slug } = await params;
+  const deck = await getDeckBySlug(slug);
 
   if (!deck) {
     return notFound();
@@ -102,7 +103,8 @@ export default async function Deck({ params }: Params) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const deck = await getDeckBySlug(params.slug);
+  const { slug } = await params;
+  const deck = await getDeckBySlug(slug);
 
   if (!deck) {
     return notFound();

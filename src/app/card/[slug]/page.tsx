@@ -8,13 +8,14 @@ import CoverImage from "@/app/components/cover-image";
 import markdownStyles from "../../../styles/markdown-styles.module.css";
 
 type Params = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export default async function Card({ params }: Params) {
-  const card = await getCardBySlug(params.slug);
+  const { slug } = await params;
+  const card = await getCardBySlug(slug);
 
   if (!card) {
     return notFound();
@@ -53,7 +54,8 @@ export default async function Card({ params }: Params) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const card = await getCardBySlug(params.slug);
+  const { slug } = await params;
+  const card = await getCardBySlug(slug);
 
   if (!card) {
     return notFound();
